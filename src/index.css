@@ -1,0 +1,295 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Geist:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Geist", "Inter", sans-serif;
+  
+  --color-primary: var(--color-primary-val);
+  --color-on-surface: var(--color-on-surface);
+  --color-on-surface-variant: var(--color-on-surface-variant);
+}
+
+:root {
+  --color-primary-val: #2b59c3;
+  --bg-color: #f4f4f5;
+  --grid-color: rgba(43, 89, 195, 0.04);
+  --card-bg-rgb: 255, 255, 255;
+  --card-bg: rgba(var(--card-bg-rgb), 1);
+  --card-border: rgba(43, 89, 195, 0.1);
+  --color-on-surface: #191c20;
+  --color-on-surface-variant: #45474c;
+  
+  /* Vertical Dock Variables */
+  --dock-bg: rgba(224, 242, 254, 0.45);
+  --dock-border: rgba(43, 89, 195, 0.12);
+  --dock-shadow: rgba(43, 89, 195, 0.06);
+}
+
+html.dark {
+  --color-primary-val: #426df5; /* Brighter glowing blueprint neon */
+  --bg-color: #090a0f; /* Deeper blueprint space dark */
+  --grid-color: rgba(56, 189, 248, 0.06);
+  --card-bg-rgb: 18, 20, 28;
+  --card-bg: rgba(var(--card-bg-rgb), 1);
+  --card-border: rgba(56, 189, 248, 0.18);
+  --color-on-surface: #f4f4f5;
+  --color-on-surface-variant: #a1a1aa;
+  
+  /* Vertical Dock Variables */
+  --dock-bg: rgba(15, 17, 26, 0.6); /* Translucent space navy glass */
+  --dock-border: rgba(56, 189, 248, 0.22);
+  --dock-shadow: rgba(0, 0, 0, 0.35);
+}
+
+body { 
+  font-family: var(--font-sans); 
+  background-color: var(--bg-color); 
+  background-image: 
+      linear-gradient(var(--grid-color) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: var(--color-on-surface); 
+  margin: 0; 
+  overflow-x: hidden; 
+  position: relative;
+  transition: background-color 0.4s ease, color 0.4s ease, background-image 0.4s ease;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Custom spacing Utilities for Portfolio */
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f4f4f5;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(43, 89, 195, 0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(43, 89, 195, 0.4);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Premium Web Enhancements */
+.text-gradient-primary {
+  background: linear-gradient(135deg, #2b59c3 0%, #1d4ed8 40%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-blue-gray {
+  background: linear-gradient(135deg, #191c20 0%, #45474c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glassmorphism {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(43, 89, 195, 0.08);
+}
+
+.glass-badge {
+  background: rgba(43, 89, 195, 0.05);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(43, 89, 195, 0.12);
+  box-shadow: 0 4px 12px rgba(43, 89, 195, 0.03);
+}
+
+/* Mouse Scroll Animation */
+@keyframes scroll-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+.animate-scroll-dot {
+  animation: scroll-dot 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s ease-in-out infinite;
+}
+
+/* Vertical Floating Dock Navigation Styles */
+.dock-nav-bg {
+  background: var(--dock-bg) !important;
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--dock-border) !important;
+  box-shadow: 0 12px 40px 0 var(--dock-shadow);
+  transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.dock-pill-active {
+  border: 1px solid rgba(43, 89, 195, 0.35);
+  background: rgba(43, 89, 195, 0.08);
+}
+
+/* Card & Border overrides for dynamic Dark/Light theme switching */
+.bg-white {
+  background-color: var(--card-bg) !important;
+  transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.bg-white\/70 {
+  background-color: rgba(var(--card-bg-rgb), 0.7) !important;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.bg-white\/40 {
+  background-color: rgba(var(--card-bg-rgb), 0.4) !important;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.bg-white\/35 {
+  background-color: rgba(var(--card-bg-rgb), 0.35) !important;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.border-primary\/10, .border-primary\/15, .border-primary\/20 {
+  border-color: var(--card-border) !important;
+  transition: border-color 0.4s ease;
+}
+
+/* Circular Reveal View Transition API Customizations */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-image-pair(root) {
+  isolation: auto;
+}
+
+/* Disable all CSS transitions during a view transition to ensure snapshots are captured in their final state */
+html:active-view-transition *,
+html:active-view-transition *::before,
+html:active-view-transition *::after {
+  transition: none !important;
+}
+
+/* Infinite Scrolling Marquee (Left to Right) */
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 28s linear infinite;
+}
+
+.animate-marquee-right:hover {
+  animation-play-state: paused;
+}
+
+/* Infinite Scrolling Marquee (Right to Left) */
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 28s linear infinite;
+}
+
+.animate-marquee-left:hover {
+  animation-play-state: paused;
+}
+
+/* Brand Glowing Hover Classes */
+.hover-glow-leetcode:hover {
+  border-color: rgba(255, 161, 22, 0.4) !important;
+  box-shadow: 0 0 25px rgba(255, 161, 22, 0.18) !important;
+}
+.hover-glow-codeforces:hover {
+  border-color: rgba(239, 68, 68, 0.4) !important;
+  box-shadow: 0 0 25px rgba(239, 68, 68, 0.18) !important;
+}
+.hover-glow-codechef:hover {
+  border-color: rgba(142, 114, 91, 0.4) !important;
+  box-shadow: 0 0 25px rgba(142, 114, 91, 0.18) !important;
+}
+.hover-glow-github:hover {
+  border-color: rgba(168, 85, 247, 0.4) !important;
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.18) !important;
+}
+.hover-glow-linkedin:hover {
+  border-color: rgba(10, 102, 194, 0.4) !important;
+  box-shadow: 0 0 25px rgba(10, 102, 194, 0.18) !important;
+}
+.hover-glow-geeksforgeeks:hover {
+  border-color: rgba(47, 141, 70, 0.4) !important;
+  box-shadow: 0 0 25px rgba(47, 141, 70, 0.18) !important;
+}
+
+
+
+
+
+
