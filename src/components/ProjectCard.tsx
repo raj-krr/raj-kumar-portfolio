@@ -84,8 +84,14 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 <span className="font-mono text-xs text-primary font-extrabold select-none opacity-60 bg-primary/5 px-2 py-0.5 rounded border border-primary/10">
                   {project.number}
                 </span>
-                <h3 className="font-display text-2xl md:text-3xl font-extrabold text-on-surface group-hover:text-primary transition-colors duration-300">
-                  {project.title}
+                <h3
+                  onClick={() => setActiveProject(project)}
+                  className="font-display text-2xl md:text-3xl font-extrabold text-on-surface group-hover:text-primary transition-colors duration-300 cursor-pointer flex items-center gap-2"
+                >
+                  <span>{project.title}</span>
+                  <span className="text-xs font-mono text-primary font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+                    (Click for full spec)
+                  </span>
                 </h3>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -127,31 +133,21 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           className="pt-4 mt-4 border-t border-primary/10 flex flex-wrap items-center justify-between gap-4 z-30"
           style={{ transform: 'translateZ(10px)' }}
         >
-          {project.id === 'agentdesk' ? (
-            <button
-              onClick={() => setActiveProject(project)}
-              className="px-5 py-2.5 bg-primary text-white font-mono text-[10px] uppercase tracking-[0.2em] hover:bg-primary/95 transition-all text-xs font-semibold rounded shadow-sm cursor-pointer"
-              id={`open-spec-${project.id}`}
-            >
-              {project.linkText}
-            </button>
-          ) : (
-            <a
-              href={project.linkUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="px-5 py-2.5 bg-primary text-white font-mono text-[10px] uppercase tracking-[0.2em] hover:bg-primary/95 transition-all text-xs font-semibold rounded shadow-sm inline-flex items-center gap-1.5 cursor-pointer"
-              id={`open-spec-${project.id}`}
-            >
-              <span>{project.linkText}</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-          )}
+          <a
+            href={project.linkUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="px-5 py-2.5 bg-primary text-white font-mono text-[10px] uppercase tracking-[0.2em] hover:bg-primary/95 transition-all text-xs font-semibold rounded shadow-sm inline-flex items-center gap-1.5 cursor-pointer"
+            id={`open-spec-${project.id}`}
+          >
+            <span>{project.linkText}</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
           <button
             onClick={() => setActiveProject(project)}
             className="text-primary hover:underline font-mono text-[10px] uppercase tracking-wider font-semibold flex items-center gap-1 cursor-pointer"
           >
-            <span>System Blueprint Diagram</span>
+            <span>View Full Specification & Architecture</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </button>
         </div>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { flushSync } from 'react-dom';
-import { projectsData, educationData, awardsData, profileLinks, experienceData } from './data';
+import { projectsData, educationData, awardsData, profileLinks, experienceData } from './data/index';
 import { Project } from './types';
 import ThreeDWireframe from './components/ThreeDWireframe';
 import BackgroundShader from './components/BackgroundShader';
@@ -230,23 +230,24 @@ export default function App() {
     if (!skill) return true;
     const s = skill.toLowerCase();
 
-    if (projectId === 'chitchat') {
-      return ['react', 'node.js', 'socket.io', 'mongodb', 'javascript', 'typescript', 'rest & graphql', 'node.js / express'].some(
-        t => s.includes(t) || t.includes(s)
-      );
-    }
-
-    if (projectId === 'gigflow') {
-      return ['next.js', 'postgresql', 'prisma', 'typescript', 'react / next.js', 'tailwind css'].some(
-        t => s.includes(t) || t.includes(s)
-      );
-    }
-
     if (projectId === 'agentdesk') {
-      return ['hono', 'typescript', 'groq', 'prisma', 'postgresql', 'supabase', 'ai sdk', 'vercel ai sdk'].some(
+      return ['next.js', 'hono', 'typescript', 'groq', 'prisma', 'postgresql', 'pgvector', 'ai sdk', 'vercel ai sdk', 'turborepo', 'react', 'tailwind css', 'docker', 'aws', 'javascript'].some(
         t => s.includes(t) || t.includes(s)
       );
     }
+
+    if (projectId === 'chitchat') {
+      return ['react', 'node.js', 'socket.io', 'mongodb', 'javascript', 'typescript', 'webrtc', 'cloudinary', 'express', 'groq', 'rest & graphql', 'node.js / express', 'react / next.js'].some(
+        t => s.includes(t) || t.includes(s)
+      );
+    }
+
+    if (projectId === 'vow') {
+      return ['express', 'node.js', 'socket.io', 'mongodb', 'typescript', 'webrtc', 'cloudinary', 'gemini', 'javascript', 'rest & graphql', 'node.js / express', 'react / next.js'].some(
+        t => s.includes(t) || t.includes(s)
+      );
+    }
+
     return false;
   };
 
@@ -428,7 +429,7 @@ export default function App() {
                   variants={itemVariants}
                   className="font-display text-xl sm:text-2xl font-light text-on-surface-variant leading-snug"
                 >
-                  Architecting high-performance digital systems with monolithic precision and blueprint scalability.
+                  Building modern web applications, real-time communication tools, and smart AI systems.
                 </motion.p>
 
                 {/* Micro social pills */}
@@ -448,7 +449,7 @@ export default function App() {
                   <motion.a
                     whileHover={{ scale: 1.05, y: -2 }}
                     whileTap={{ scale: 0.95 }}
-                    href="https://linkedin.com"
+                    href="https://linkedin.com/in/raj-krr"
                     target="_blank"
                     rel="noreferrer"
                     className="font-mono text-[11px] uppercase tracking-wider text-on-surface hover:text-primary transition-colors flex items-center gap-2.5 group px-4 py-2 rounded-full border border-primary/10 bg-white/40 backdrop-blur-sm shadow-sm"
@@ -459,7 +460,7 @@ export default function App() {
                   <motion.a
                     whileHover={{ scale: 1.05, y: -2 }}
                     whileTap={{ scale: 0.95 }}
-                    href="https://github.com"
+                    href="https://github.com/raj-krr"
                     target="_blank"
                     rel="noreferrer"
                     className="font-mono text-[11px] uppercase tracking-wider text-on-surface hover:text-primary transition-colors flex items-center gap-2.5 group px-4 py-2 rounded-full border border-primary/10 bg-white/40 backdrop-blur-sm shadow-sm"
@@ -572,14 +573,17 @@ export default function App() {
               {/* Content Column (Right) */}
               <div className="md:col-span-8 space-y-6">
                 <p className="font-display text-lg sm:text-xl font-semibold leading-relaxed text-on-surface">
-                  I am a Computer Science undergraduate at Ajay Kumar Garg Engineering College, focused on building and shipping <span className="text-primary italic font-semibold underline decoration-primary/20 decoration-2 decoration-skip-ink">production-grade full-stack systems</span> that handle real-world traffic, not just local demos.
+                  I am a Computer Science student at Ajay Kumar Garg Engineering College, passionate about crafting <span className="text-primary italic font-semibold underline decoration-primary/20 decoration-2 decoration-skip-ink">modern full-stack web applications and AI-driven platforms</span> that solve real-world challenges.
                 </p>
                 <div className="font-body text-base text-on-surface-variant leading-relaxed space-y-4">
                   <p>
-                    My technical focus lies at the intersection of real-time communication infrastructure—designing robust signaling layers, managing WebRTC peer negotiation, and implementing optimistic UI state management with automatic rollbacks—and transactional architectures where concurrency controls and data correctness are critical.
+                    I love bringing creative ideas to life on the web—whether that means building real-time messaging platforms with voice and video calls, automated customer support assistants powered by AI, or interactive 2D virtual workspaces where remote teams can connect naturally.
                   </p>
                   <p>
-                    Grounded in computer science fundamentals, I prioritize system design patterns, data structures, and establishing reliable pipelines to deploy code safely. In 2024, I was honored as a <span className="text-primary font-semibold">Reliance Foundation Undergraduate Scholar</span>, placing me among the top engineering students nationwide.
+                    Beyond building web applications, I have a strong foundation in data structures, algorithms, and problem-solving, actively practicing on platforms like LeetCode and Codeforces. I enjoy designing architectures that run smoothly, load fast, and feel effortless for users on any device.
+                  </p>
+                  <p>
+                    Honored nationwide as a <span className="text-primary font-semibold">Reliance Foundation Undergraduate Scholar</span>, I prioritize writing clean code, collaborating with teams, and turning complex ideas into polished, deployed digital products.
                   </p>
                 </div>
               </div>
@@ -602,7 +606,7 @@ export default function App() {
               Arsenal
             </h2>
           </div>
-          <ArsenalSection selectedSkill={selectedSkill} onSkillSelect={setSelectedSkill} />
+          <ArsenalSection />
         </motion.section>
 
         {/* Work / Projects Section */}
@@ -736,13 +740,13 @@ export default function App() {
                       <div className="flex flex-wrap gap-2 pt-4 border-t border-primary/5">
                         {exp.company.toLowerCase().includes('collegepur') ? (
                           ['Node.js', 'PostgreSQL', 'Express.js', 'TypeScript', 'Query Optimization'].map((tag) => (
-                            <span key={tag} className="font-mono text-[8px] uppercase tracking-wider text-on-surface-variant/80 bg-zinc-100 dark:bg-zinc-900 border border-primary/5 px-2 py-0.5 rounded">
+                            <span key={tag} className="font-mono text-[8px] uppercase tracking-wider text-primary bg-primary/5 border border-primary/10 px-2 py-0.5 rounded">
                               {tag}
                             </span>
                           ))
                         ) : (
                           ['Node.js', 'AWS Lambda', 'REST APIs', 'Serverless', 'Authentication'].map((tag) => (
-                            <span key={tag} className="font-mono text-[8px] uppercase tracking-wider text-on-surface-variant/80 bg-zinc-100 dark:bg-zinc-900 border border-primary/5 px-2 py-0.5 rounded">
+                            <span key={tag} className="font-mono text-[8px] uppercase tracking-wider text-primary bg-primary/5 border border-primary/10 px-2 py-0.5 rounded">
                               {tag}
                             </span>
                           ))
